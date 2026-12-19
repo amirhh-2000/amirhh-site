@@ -3,7 +3,7 @@ title: توجهِ من
 description: انسان به‌تدریج به چیزی تبدیل می‌شود که پیوسته به آن توجه می‌کند
 publishedAt: 2026-11-01
 language: fa
-category: personal
+category: spiritual
 tags:
   - خودشناسی
 draft: false

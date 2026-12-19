@@ -3,8 +3,9 @@ title: قطب‌نمایی که مال ما نبود
 description: آیا قطب‌نمایی که با آن جهت را پیدا می‌کنیم، واقعاً متعلق به خودمان است؟
 publishedAt: 2026-12-19
 language: fa
-category: personal
-tags: []
+category: spiritual
+tags:
+  - خودشناسی
 draft: false
 ---
 
