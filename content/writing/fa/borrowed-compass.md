@@ -1,7 +1,7 @@
 ---
 title: قطب‌نمایی که مال ما نبود
 description: آیا قطب‌نمایی که با آن جهت را پیدا می‌کنیم، واقعاً متعلق به خودمان است؟
-publishedAt: 2026-12-19
+publishedAt: 2026-12-20
 language: fa
 category: spiritual
 tags:
