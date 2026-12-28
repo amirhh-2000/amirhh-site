@@ -17,6 +17,7 @@ export interface SiteConfig {
 }
 
 export interface SiteMeta {
+	canonicalPath?: string;
 	alternateHref?: string | undefined;
 	articleDate?: string | undefined;
 	description?: string | undefined;

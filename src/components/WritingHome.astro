@@ -1,0 +1,43 @@
+---
+import readingTime from "reading-time";
+import WritingCard from "@/components/content/WritingCard.astro";
+import FormattedDate from "@/components/FormattedDate.astro";
+import { contentSlug, getWriting, writingExcerpt } from "@/data/content";
+import { otherLocale, ui } from "@/i18n";
+import Base from "@/layouts/Base.astro";
+import { siteConfig } from "@/site.config";
+
+import type { Locale } from "@/types";
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = ui[locale];
+const [latest, ...writing] = await getWriting(locale);
+const categories = [
+	...new Set([latest, ...writing].flatMap((entry) => (entry ? [entry.data.category] : []))),
+];
+const minutes = latest ? Math.max(1, Math.ceil(readingTime(latest.body ?? "").minutes)) : 0;
+const duration = new Intl.NumberFormat(locale).format(minutes);
+---
+<Base meta={{ title: siteConfig.languages[locale].title, description: copy.intro, locale, canonicalPath: `/${locale}/`, alternateHref: `/${otherLocale(locale)}/` }}>
+	{latest ? (
+		<>
+			{categories.length > 1 && <nav class="post-filters" aria-label={locale === "fa" ? "دسته‌بندی نوشته‌ها" : "Writing categories"}>
+				<a href={`/${locale}/`} aria-current="page">{locale === "fa" ? "همه" : "All"}</a>
+				{categories.map((category) => <a href={`/${locale}/categories/${category}/`}>{copy.categories[category]}</a>)}
+			</nav>}
+			<a class="featured-post" href={`/${locale}/writing/${contentSlug(latest.id, locale)}/`}>
+				<span class="featured-label">{copy.latestWriting}</span>
+				<h2>{latest.data.title}</h2>
+				<p class="featured-excerpt">{writingExcerpt(latest)}</p>
+				<div class="featured-meta">
+					<FormattedDate date={latest.data.publishedAt} locale={locale} />
+					<span>{locale === "fa" ? `${duration} دقیقه مطالعه` : `${duration} min read`}</span>
+					<span class="direction-arrow" aria-hidden="true">→</span>
+				</div>
+			</a>
+			<ul class="post-list" role="list">
+				{writing.map((entry) => <li><WritingCard entry={entry} locale={locale} slug={contentSlug(entry.id, locale)} /></li>)}
+			</ul>
+		</>
+	) : <p>{copy.noItems}</p>}
+</Base>

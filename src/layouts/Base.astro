@@ -12,7 +12,7 @@ const { meta } = Astro.props as { meta: SiteMeta };
 const { locale } = meta;
 const copy = ui[locale];
 const home = `/${locale}/`;
-const path = Astro.url.pathname;
+const path = meta.canonicalPath ?? Astro.url.pathname;
 const active = path.startsWith(`${home}projects/`)
 	? "projects"
 	: path === `${home}about/`

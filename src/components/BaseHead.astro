@@ -3,11 +3,11 @@ import { siteConfig } from "@/site.config";
 import type { SiteMeta } from "@/types";
 import "@/styles/global.css";
 
-const { alternateHref, articleDate, description, locale, noIndex, ogImage, title } =
+const { alternateHref, articleDate, canonicalPath, description, locale, noIndex, ogImage, title } =
 	Astro.props as SiteMeta;
 const site = siteConfig.languages[locale];
 const siteTitle = title === site.title ? title : `${title} • ${site.title}`;
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = new URL(canonicalPath ?? Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(ogImage || "/social-card.png", Astro.site).href;
 const ogLocale = locale === "fa" ? "fa_IR" : "en_US";
 ---
@@ -49,11 +49,5 @@ const ogLocale = locale === "fa" ? "fa_IR" : "en_US";
 	title={`${site.title} RSS`}
 	rel="alternate"
 	type="application/rss+xml"
-/>
-<link crossorigin="anonymous" href="https://fonts.googleapis.com" rel="preconnect" />
-<link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" />
-<link
-	href="https://fonts.googleapis.com/css2?family=Recursive:CASL,CRSV,MONO,slnt,wght@0,0,1,0,400..600&display=swap"
-	rel="stylesheet"
 />
 <meta content={Astro.generator} name="generator" />
