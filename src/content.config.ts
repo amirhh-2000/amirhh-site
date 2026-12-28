@@ -12,7 +12,7 @@ const date = z
 const requiredText = z.string().trim().min(1, "This field cannot be empty.");
 
 const writing = defineCollection({
-	loader: glob({ base: "./content/writing", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: "./content/posts", pattern: "**/*.{md,mdx}" }),
 	schema: z.object({
 		title: requiredText,
 		publishedAt: date,
@@ -32,7 +32,7 @@ const project = defineCollection({
 });
 
 const page = defineCollection({
-	loader: glob({ base: "./content/pages", pattern: "*/about.md" }),
+	loader: glob({ base: "./content/about", pattern: "{fa,en}.md" }),
 	schema: z.object({ title: requiredText, description: requiredText }),
 });
 
