@@ -13,5 +13,5 @@ const entries = await getProjects(locale);
 ---
 <Base meta={{ title: ui[locale].projects, description: locale === "fa" ? "پروژه‌هایی که ساخته‌ام یا در حال ساختنشان هستم." : "Things I have built or am currently building.", locale, alternateHref: `/${otherLocale(locale)}/projects/` }}>
 	<header class="mb-12"><h1 class="title">{ui[locale].projects}</h1></header>
-	{entries.length ? <ul class="space-y-6" role="list">{entries.map((entry) => <li><ProjectCard entry={entry} locale={locale} /></li>)}</ul> : <p>{ui[locale].noItems}</p>}
+	{entries.length ? <ul class="space-y-6" role="list">{entries.map((entry) => <li><ProjectCard entry={entry} locale={locale} /></li>)}</ul> : null}
 </Base>
