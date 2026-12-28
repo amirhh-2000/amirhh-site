@@ -1,14 +1,8 @@
 ---
 title: عادت‌ها و ارزش‌ها؛ چطور ارزش‌های اصیل خودمان را پیدا کنیم؟
-description: تأملی دربارهٔ رابطهٔ عادت‌ها و ارزش‌ها، تأثیر شبکه‌های اجتماعی بر انتخاب‌های ما و راه بازگشت به ارزش‌های اصیل.
 publishedAt: 2025-08-20
-language: fa
-category: spiritual
-tags:
-  - معنا
-  - خودشناسی
+category: self-awareness
 draft: false
-translationKey: habits-and-values
 ---
 
 ## یک لحظه مکث

@@ -1,9 +1,6 @@
 ---
 title: "About"
 description: "About Amir Hossein Hasanzadeh—a software engineer, backend developer, and the person behind this corner of the internet"
-language: en
-draft: false
-translationKey: about
 ---
 I’m Amir Hossein; just a simple software engineer.
 

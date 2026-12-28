@@ -1,11 +1,7 @@
 ---
 title: زندگی روی حالت خودکار
-description: یه لحظه وایسا! ببین این روزها چطور داری زندگی می‌کنی.
 publishedAt: 2026-09-11
-language: fa
-category: spiritual
-tags:
-  - خودشناسی
+category: self-awareness
 draft: false
 ---
 ## قبل از تغییر، ببینیم کجاییم

@@ -1,63 +1,45 @@
 ---
-import ProjectCard from "@/components/content/ProjectCard.astro";
+import readingTime from "reading-time";
 import WritingCard from "@/components/content/WritingCard.astro";
-import { contentSlug, getProjects, getWriting } from "@/data/content";
+import FormattedDate from "@/components/FormattedDate.astro";
+import { contentSlug, getWriting, writingExcerpt } from "@/data/content";
 import { isLocale, locales, otherLocale, ui } from "@/i18n";
 import Base from "@/layouts/Base.astro";
+import { siteConfig } from "@/site.config";
 
 export function getStaticPaths() {
 	return locales.map((locale) => ({ params: { locale } }));
 }
-const value = Astro.params.locale;
-if (!isLocale(value)) return Astro.redirect("/fa/");
-const locale = value;
+const locale = Astro.params.locale;
+if (!isLocale(locale)) return Astro.redirect("/fa/");
 const copy = ui[locale];
-const [writing, projects] = await Promise.all([getWriting(locale), getProjects(locale)]);
-const featuredProjects = projects.filter((entry) => entry.data.featured).slice(0, 3);
+const [latest, ...writing] = await getWriting(locale);
+const categories = [
+	...new Set([latest, ...writing].flatMap((entry) => (entry ? [entry.data.category] : []))),
+];
+const minutes = latest ? Math.max(1, Math.ceil(readingTime(latest.body ?? "").minutes)) : 0;
+const duration = new Intl.NumberFormat(locale).format(minutes);
 ---
-
-<Base
-	meta={{
-		title: locale === "fa" ? "امیرحسین" : "Amir Hossein",
-		description: copy.intro,
-		locale,
-		alternateHref: `/${otherLocale(locale)}/`,
-	}}
->
-	<section>
-		<h1 class="title mb-12">{locale === "fa" ? "سلام!" : "Hello!"}</h1>
-		<p class="mb-4">{copy.intro}</p>
-	</section>
-	{
-		writing.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title text-accent mb-6 text-xl">
-					<a href={`/${locale}/writing/`}>{copy.latestWriting}</a>
-				</h2>
-				<ul class="space-y-4" role="list">
-					{writing.slice(0, 5).map((entry) => (
-						<li>
-							<WritingCard entry={entry} locale={locale} slug={contentSlug(entry.id, locale)} />
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
-	{
-		featuredProjects.length > 0 && (
-			<section class="mt-16">
-				<h2 class="title text-accent mb-6 text-xl">
-					<a href={`/${locale}/projects/`}>{copy.featuredProjects}</a>
-				</h2>
-				<ul class="space-y-6" role="list">
-					{featuredProjects.map((entry) => (
-						<li>
-							<ProjectCard entry={entry} locale={locale} slug={contentSlug(entry.id, locale)} />
-						</li>
-					))}
-				</ul>
-			</section>
-		)
-	}
+<Base meta={{ title: siteConfig.languages[locale].title, description: copy.intro, locale, alternateHref: `/${otherLocale(locale)}/` }}>
+	{latest ? (
+		<>
+			{categories.length > 1 && <nav class="post-filters" aria-label={locale === "fa" ? "دسته‌بندی نوشته‌ها" : "Writing categories"}>
+				<a href={`/${locale}/`} aria-current="page">{locale === "fa" ? "همه" : "All"}</a>
+				{categories.map((category) => <a href={`/${locale}/categories/${category}/`}>{copy.categories[category]}</a>)}
+			</nav>}
+			<a class="featured-post" href={`/${locale}/writing/${contentSlug(latest.id, locale)}/`}>
+				<span class="featured-label">{copy.latestWriting}</span>
+				<h2>{latest.data.title}</h2>
+				<p class="featured-excerpt">{writingExcerpt(latest)}</p>
+				<div class="featured-meta">
+					<FormattedDate date={latest.data.publishedAt} locale={locale} />
+					<span>{locale === "fa" ? `${duration} دقیقه مطالعه` : `${duration} min read`}</span>
+					<span class="direction-arrow" aria-hidden="true">→</span>
+				</div>
+			</a>
+			<ul class="post-list" role="list">
+				{writing.map((entry) => <li><WritingCard entry={entry} locale={locale} slug={contentSlug(entry.id, locale)} /></li>)}
+			</ul>
+		</>
+	) : <p>{copy.noItems}</p>}
 </Base>

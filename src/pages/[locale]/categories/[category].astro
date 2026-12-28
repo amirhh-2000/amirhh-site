@@ -11,9 +11,9 @@ export async function getStaticPaths() {
 	const entries = await getCollection("writing", ({ data }) => !data.draft);
 	const paths = [];
 	for (const locale of ["fa", "en"] as const)
-		for (const category of ["technical", "personal", "spiritual", "learning"] as const) {
+		for (const category of ["technical", "personal", "self-awareness", "learning"] as const) {
 			const matches = entries.filter(
-				(entry) => entry.data.language === locale && entry.data.category === category,
+				(entry) => entry.id.startsWith(`${locale}/`) && entry.data.category === category,
 			);
 			if (matches.length) paths.push({ params: { locale, category }, props: { entries: matches } });
 		}

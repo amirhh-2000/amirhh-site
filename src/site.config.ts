@@ -8,8 +8,8 @@ export const siteConfig: SiteConfig = {
 	defaultLocale: "fa",
 	showLogo: true,
 	languages: {
-		fa: { title: "امیرحسین", description: "نوشته‌ها، پروژه‌ها و عکس‌های امیرحسین" },
-		en: { title: "Amir Hossein", description: "Amir Hossein’s writing, projects, and photographs" },
+		fa: { title: "امیرحسین", description: "نوشته‌ها و پروژه‌های امیرحسین" },
+		en: { title: "Amir Hossein", description: "Amir Hossein’s writing and projects" },
 	},
 	socials: {
 		github: "https://github.com/amirhh-2000",
@@ -23,14 +23,12 @@ export const menuLinks: Record<Locale, { path: string; title: string }[]> = {
 		{ path: "/fa/", title: "خانه" },
 		{ path: "/fa/writing/", title: "نوشته‌ها" },
 		{ path: "/fa/projects/", title: "پروژه‌ها" },
-		{ path: "/fa/photography/", title: "عکس‌ها" },
 		{ path: "/fa/about/", title: "درباره من" },
 	],
 	en: [
 		{ path: "/en/", title: "Home" },
 		{ path: "/en/writing/", title: "Writing" },
 		{ path: "/en/projects/", title: "Projects" },
-		{ path: "/en/photography/", title: "Photography" },
 		{ path: "/en/about/", title: "About" },
 	],
 };

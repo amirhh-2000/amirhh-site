@@ -1,11 +1,7 @@
 ---
 title: توجهِ من
-description: انسان به‌تدریج به چیزی تبدیل می‌شود که پیوسته به آن توجه می‌کند
 publishedAt: 2026-11-01
-language: fa
-category: spiritual
-tags:
-  - خودشناسی
+category: self-awareness
 draft: false
 ---
 # انسان، حاصل چیزی است که در خود پرورش می‌دهد

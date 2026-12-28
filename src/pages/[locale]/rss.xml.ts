@@ -1,5 +1,5 @@
 import rss from "@astrojs/rss";
-import { contentSlug, getWriting } from "@/data/content";
+import { contentSlug, getWriting, writingExcerpt } from "@/data/content";
 import { isLocale } from "@/i18n";
 import { siteConfig } from "@/site.config";
 
@@ -18,7 +18,7 @@ export async function GET(context: { params: { locale?: string }; site?: URL }) 
 		customData: `<language>${locale}</language>`,
 		items: entries.map((entry) => ({
 			title: entry.data.title,
-			description: entry.data.description,
+			description: writingExcerpt(entry),
 			pubDate: entry.data.publishedAt,
 			link: `/${locale}/writing/${contentSlug(entry.id, locale)}/`,
 		})),

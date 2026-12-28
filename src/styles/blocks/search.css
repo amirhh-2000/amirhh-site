@@ -4,8 +4,8 @@ pagefind-modal-trigger:not(:defined) {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: calc(var(--spacing) * 9);
-	height: calc(var(--spacing) * 9);
+	width: 44px;
+	height: 44px;
 	margin-inline-start: auto;
 	color: var(--color-global-text);
 }
@@ -28,7 +28,7 @@ pagefind-modal-trigger:defined > .search-fallback {
 	--pf-text: var(--color-global-text);
 	--pf-text-secondary: var(--color-muted);
 	--pf-skeleton: var(--color-global-bg);
-	--pf-icon-search: url("data:image/svg+xml,%3Csvg fill='none' height='16' width='16' stroke='currentColor' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cpath d='M0 0h24v24H0z' stroke='none'%3E%3C/path%3E%3Cpath d='M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6'%3E%3C/path%3E%3C/svg%3E");
+	--pf-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
 }
 
 .pf-trigger-btn {
@@ -38,8 +38,8 @@ pagefind-modal-trigger:defined > .search-fallback {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	width: calc(var(--spacing) * 9);
-	height: calc(var(--spacing) * 9);
+	width: 44px;
+	height: 44px;
 	padding: 8px;
 	accent-color: var(--color-accent);
 	border: 0;
@@ -56,8 +56,8 @@ pagefind-modal-trigger:defined > .search-fallback {
 	}
 
 	.pf-trigger-icon {
-		width: calc(var(--spacing) * 7);
-		height: calc(var(--spacing) * 7);
+		width: 20px;
+		height: 20px;
 	}
 }
 

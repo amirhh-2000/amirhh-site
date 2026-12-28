@@ -1,26 +1,57 @@
 ---
 import BaseHead from "@/components/BaseHead.astro";
-import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import SkipLink from "@/components/SkipLink.astro";
 import ThemeProvider from "@/components/ThemeProvider.astro";
+import { ui } from "@/i18n";
+import { siteConfig } from "@/site.config";
 import type { SiteMeta } from "@/types";
+import "@/styles/site.css";
 
-interface Props {
-	meta: SiteMeta;
-}
-const { meta } = Astro.props;
+const { meta } = Astro.props as { meta: SiteMeta };
+const { locale } = meta;
+const copy = ui[locale];
+const home = `/${locale}/`;
+const path = Astro.url.pathname;
+const active = path.startsWith(`${home}projects/`)
+	? "projects"
+	: path === `${home}about/`
+		? "about"
+		: "writing";
+const name = siteConfig.languages[locale].title;
+const links = [
+	{ key: "writing", href: home },
+	{ key: "projects", href: `${home}projects/` },
+	{ key: "about", href: `${home}about/` },
+] as const;
 ---
-
-<html class="scroll-smooth" lang={meta.locale} dir={meta.locale === "fa" ? "rtl" : "ltr"}>
+<html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
 	<head>
 		<BaseHead {...meta} />
 		<ThemeProvider />
 	</head>
-	<body class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-3xl flex-col px-4 pt-16 text-sm font-normal antialiased sm:px-8">
-		<SkipLink locale={meta.locale} />
-		<Header locale={meta.locale} alternateHref={meta.alternateHref} />
-		<main class="flex-1" data-pagefind-body id="main"><slot /></main>
-		<Footer locale={meta.locale} />
+	<body>
+		<SkipLink locale={locale} />
+		<div class="site-frame">
+			<Header locale={locale} alternateHref={meta.alternateHref} />
+			<div class="site-grid">
+				<aside class="site-sidebar" data-pagefind-ignore>
+					{path === home ? <h1 class="site-name">{name}</h1> : <a class="site-name" href={home}>{name}</a>}
+					<p class="site-intro">{copy.intro}</p>
+					<nav class="site-nav" aria-label={locale === "fa" ? "ناوبری اصلی" : "Main navigation"}>
+						{links.map(({ key, href }) => (
+							<a href={href} data-active={active === key} aria-current={path === href ? "page" : undefined}>{copy[key]}</a>
+						))}
+					</nav>
+				</aside>
+				<main data-pagefind-body id="main"><slot /></main>
+			</div>
+		<footer class="site-footer">
+				<div class="site-social" lang="en" dir="ltr">
+					<a href={siteConfig.socials.github} rel="me">GitHub</a>
+					<a href={siteConfig.socials.linkedin} rel="me">LinkedIn</a>
+				</div>
+			</footer>
+		</div>
 	</body>
 </html>
