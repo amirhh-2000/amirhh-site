@@ -1,22 +1,22 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import WritingCard from "@/components/content/WritingCard.astro";
-import { contentSlug } from "@/data/content";
-import { ui } from "@/i18n";
+import { contentSlug, getWriting } from "@/data/content";
+import { locales, ui } from "@/i18n";
 import Base from "@/layouts/Base.astro";
 import type { Locale } from "@/types";
 
 type Category = CollectionEntry<"writing">["data"]["category"];
 export async function getStaticPaths() {
-	const entries = await getCollection("writing", ({ data }) => !data.draft);
 	const paths = [];
-	for (const locale of ["fa", "en"] as const)
-		for (const category of ["technical", "personal", "self-awareness", "learning"] as const) {
-			const matches = entries.filter(
-				(entry) => entry.id.startsWith(`${locale}/`) && entry.data.category === category,
-			);
-			if (matches.length) paths.push({ params: { locale, category }, props: { entries: matches } });
+	for (const locale of locales) {
+		const entries = await getWriting(locale);
+		const categories = new Set(entries.map(({ data }) => data.category));
+		for (const category of categories) {
+			const matches = entries.filter(({ data }) => data.category === category);
+			paths.push({ params: { locale, category }, props: { entries: matches } });
 		}
+	}
 	return paths;
 }
 const locale = Astro.params.locale as Locale;

@@ -1,0 +1,34 @@
+---
+import { contentSlug, getWriting } from "@/data/content";
+import { locales } from "@/i18n";
+import { postShareCode } from "@/utils/share";
+
+export async function getStaticPaths() {
+	const codes = new Set<string>();
+	const paths = [];
+	for (const locale of locales) {
+		for (const entry of await getWriting(locale)) {
+			const code = postShareCode(entry.id);
+			if (codes.has(code)) throw new Error(`Duplicate post share code: ${code}`);
+			codes.add(code);
+			const destination = `/${locale}/writing/${contentSlug(entry.id, locale)}/`;
+			paths.push({ params: { code }, props: { destination, locale, title: entry.data.title } });
+		}
+	}
+	return paths;
+}
+
+const { destination, locale, title } = Astro.props;
+---
+<!doctype html>
+<html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<meta http-equiv="refresh" content={`0; url=${destination}`} />
+		<link rel="canonical" href={new URL(destination, Astro.site)} />
+		<title>{title}</title>
+	</head>
+	<body><a href={destination}>{title}</a></body>
+</html>

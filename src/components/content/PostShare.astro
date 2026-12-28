@@ -1,0 +1,49 @@
+---
+import type { Locale } from "@/types";
+import { postShareCode } from "@/utils/share";
+
+const { id, locale } = Astro.props as { id: string; locale: Locale };
+const url = new URL(`/s/${postShareCode(id)}/`, Astro.site).href;
+const copy =
+	locale === "fa"
+		? {
+				label: "لینک کوتاه نوشته",
+				button: "کپی لینک",
+				success: "لینک کپی شد.",
+				fallback: "لینک انتخاب شد. آن را کپی کنید.",
+			}
+		: {
+				label: "Short post link",
+				button: "Copy link",
+				success: "Link copied.",
+				fallback: "Link selected. Copy it to share.",
+			};
+---
+<footer class="mt-12 border-t border-muted/30 pt-6" data-pagefind-ignore>
+	<label class="block text-sm font-semibold" for="post-share-url">{copy.label}</label>
+	<div class="mt-2 flex flex-wrap items-center gap-2">
+		<input class="h-11 max-w-full rounded-lg border border-muted/40 px-3 text-sm" id="post-share-url" type="url" value={url} readonly dir="ltr" size="32" />
+		<button class="min-h-11 cursor-pointer rounded-lg border border-muted/40 px-4 text-sm font-semibold hover:text-accent" id="post-share-copy" type="button" data-success={copy.success} data-fallback={copy.fallback} hidden>{copy.button}</button>
+	</div>
+	<p class="text-muted mt-2 text-sm" id="post-share-status" role="status"></p>
+</footer>
+
+<script>
+	const field = document.querySelector<HTMLInputElement>("#post-share-url");
+	const button = document.querySelector<HTMLButtonElement>("#post-share-copy");
+	const status = document.querySelector<HTMLElement>("#post-share-status");
+
+	if (field && button && status) {
+		button.hidden = false;
+		button.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(field.value);
+				status.textContent = button.dataset.success ?? "";
+			} catch {
+				field.focus();
+				field.select();
+				status.textContent = button.dataset.fallback ?? "";
+			}
+		});
+	}
+</script>

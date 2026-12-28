@@ -1,5 +1,6 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
+import PostShare from "@/components/content/PostShare.astro";
 import FormattedDate from "@/components/FormattedDate.astro";
 import { contentSlug, writingExcerpt } from "@/data/content";
 import Base from "@/layouts/Base.astro";
@@ -25,5 +26,6 @@ const { Content } = await render(entry);
 	<article>
 		<header class="mb-10"><p class="text-muted mb-2 text-xs"><FormattedDate date={entry.data.publishedAt} locale={locale} /></p><h1 class="text-accent-2 text-3xl font-semibold sm:text-4xl">{entry.data.title}</h1></header>
 		<div class="prose prose-cactus max-w-none"><Content /></div>
+		<PostShare id={entry.id} locale={locale} />
 	</article>
 </Base>
