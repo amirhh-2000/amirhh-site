@@ -15,8 +15,6 @@ const ogLocale = locale === "fa" ? "fa_IR" : "en_US";
 <meta charset="utf-8" />
 <meta content="width=device-width, initial-scale=1.0" name="viewport" />
 <title>{siteTitle}</title>
-{locale === "fa" && <link rel="preload" href="/fonts/estedad-arabic.woff2" as="font" type="font/woff2" crossorigin="anonymous" />}
-<link rel="preload" href="/fonts/estedad-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 <link href="/icon.svg" rel="icon" type="image/svg+xml" />
 {import.meta.env.PROD && <link href="/manifest.webmanifest" rel="manifest" />}
 <link href={canonicalURL} rel="canonical" />
@@ -51,5 +49,11 @@ const ogLocale = locale === "fa" ? "fa_IR" : "en_US";
 	title={`${site.title} RSS`}
 	rel="alternate"
 	type="application/rss+xml"
+/>
+<link crossorigin="anonymous" href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect" />
+<link
+	href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700&family=Recursive:CASL,CRSV,MONO,slnt,wght@0,0,1,0,400..600&display=swap"
+	rel="stylesheet"
 />
 <meta content={Astro.generator} name="generator" />
