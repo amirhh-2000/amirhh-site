@@ -21,7 +21,7 @@ const duration = new Intl.NumberFormat(locale).format(minutes);
 <Base meta={{ title: siteConfig.languages[locale].title, description: copy.intro, locale, canonicalPath: `/${locale}/`, alternateHref: `/${otherLocale(locale)}/` }}>
 	{latest ? (
 		<>
-			{categories.length > 1 && <nav class="post-filters" aria-label={locale === "fa" ? "دسته‌بندی نوشته‌ها" : "Writing categories"}>
+			{categories.length > 0 && <nav class="post-filters" aria-label={locale === "fa" ? "دسته‌بندی نوشته‌ها" : "Writing categories"}>
 				<a href={`/${locale}/`} aria-current="page">{locale === "fa" ? "همه" : "All"}</a>
 				{categories.map((category) => <a href={`/${locale}/categories/${category}/`}>{copy.categories[category]}</a>)}
 			</nav>}

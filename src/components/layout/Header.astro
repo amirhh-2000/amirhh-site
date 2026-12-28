@@ -10,6 +10,6 @@ const target = otherLocale(locale);
 <header class="site-tools">
 	<Search locale={locale} />
 	<ThemeToggle locale={locale} />
-	<a href={alternateHref ?? `/${target}/`} lang={target} hreflang={target}
+	<a class="site-tool site-language" href={alternateHref ?? `/${target}/`} lang={target} hreflang={target}
 		aria-label={target === "en" ? "English" : "فارسی"}>{ui[locale].language}</a>
 </header>

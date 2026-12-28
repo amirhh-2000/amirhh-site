@@ -6,7 +6,7 @@ const { locale } = Astro.props as { locale: Locale };
 ---
 
 <theme-toggle>
-	<button class="hover:text-accent grid h-11 w-11 cursor-pointer place-items-center" type="button">
+	<button class="site-tool" type="button">
 		<span class="sr-only">{ui[locale].theme}</span>
 		<svg class="dark:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
 			<path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z"></path>

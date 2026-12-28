@@ -4,6 +4,15 @@
 	cursor: progress;
 }
 
+pagefind-config,
+pagefind-modal {
+	position: absolute;
+}
+
+.search-status:empty {
+	display: none;
+}
+
 .search-status:not(:empty) {
 	position: absolute;
 	inset-block-start: 100%;

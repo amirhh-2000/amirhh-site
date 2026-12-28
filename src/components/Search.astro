@@ -33,7 +33,7 @@ const { locale } = Astro.props as { locale: Locale };
 	});
 </script>
 <pagefind-config baseUrl={import.meta.env.BASE_URL} bundle-path={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/pagefind/`}></pagefind-config>
-<button class="search-button hover:text-accent grid h-11 w-11 cursor-pointer place-items-center" id="search" type="button" aria-label={ui[locale].search}>
+<button class="site-tool search-button" id="search" type="button" aria-label={ui[locale].search}>
 	<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
 </button>
 <span id="search-status" class="search-status" role="status" data-error={locale === "fa" ? "جست‌وجو بارگیری نشد. دوباره تلاش کنید." : "Search failed to load. Please try again."}></span>
