@@ -57,6 +57,7 @@ html[lang] body {
 }
 
 .site-tools {
+	position: relative;
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
@@ -64,7 +65,7 @@ html[lang] body {
 	min-height: 72px;
 }
 
-.site-tools > :is(pagefind-modal-trigger, theme-toggle, a) {
+.site-tools > :is(theme-toggle, a) {
 	display: grid;
 	place-items: center;
 	width: 44px;

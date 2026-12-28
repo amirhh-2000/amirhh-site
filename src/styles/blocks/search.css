@@ -1,21 +1,19 @@
 @import "@pagefind/component-ui/css" layer(pagefind);
 
-pagefind-modal-trigger:not(:defined) {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 44px;
-	height: 44px;
-	margin-inline-start: auto;
-	color: var(--color-global-text);
+.search-button[aria-busy="true"] {
+	cursor: progress;
 }
 
-pagefind-modal-trigger:not(:defined):hover {
-	color: var(--color-accent);
-}
-
-pagefind-modal-trigger:defined > .search-fallback {
-	display: none;
+.search-status:not(:empty) {
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline-end: 0;
+	z-index: 1;
+	padding: 8px 12px;
+	border: 1px solid var(--site-line);
+	border-radius: 8px;
+	background: var(--color-global-bg);
+	font-size: 0.875rem;
 }
 
 :root {
@@ -29,36 +27,6 @@ pagefind-modal-trigger:defined > .search-fallback {
 	--pf-text-secondary: var(--color-muted);
 	--pf-skeleton: var(--color-global-bg);
 	--pf-icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
-}
-
-.pf-trigger-btn {
-	--pf-background: #0000;
-	--pf-border-focus: #0000;
-	--pf-hover: var(--color-accent);
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 44px;
-	height: 44px;
-	padding: 8px;
-	accent-color: var(--color-accent);
-	border: 0;
-	border-radius: 0;
-
-	&:hover {
-		@media (hover: hover) {
-			--pf-text-muted: var(--color-accent);
-			color: var(--color-accent);
-		}
-	}
-	&:focus-visible {
-		outline: auto;
-	}
-
-	.pf-trigger-icon {
-		width: 20px;
-		height: 20px;
-	}
 }
 
 dialog.pf-modal::backdrop {
